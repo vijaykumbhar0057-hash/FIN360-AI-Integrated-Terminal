@@ -1,0 +1,21 @@
+// Create three separate blank queries using Advanced Editor; paste each block independently.
+// Query name: KPIs
+let
+    Source = Csv.Document(File.Contents("C:\FIN360_AI\FIN360_M10_Final_Deployment\output\curated_kpis.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers,{{"module_id",Int64.Type},{"dataset",type text},{"context",type text},{"entity",type text},{"period",type text},{"scenario",type text},{"basis",type text},{"metric",type text},{"unit",type text},{"value",type number},{"source_path",type text},{"source_id",type text},{"row_number",Int64.Type},{"source_sha256",type text}},"en-US")
+in Typed
+
+// Query name: Coverage
+let
+    Source = Csv.Document(File.Contents("C:\FIN360_AI\FIN360_M10_Final_Deployment\output\kpi_coverage.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers,{{"module_id",Int64.Type},{"mapped_observations",Int64.Type},{"mapped_metrics",Int64.Type}},"en-US")
+in Typed
+
+// Query name: Checks
+let
+    Source = Csv.Document(File.Contents("C:\FIN360_AI\FIN360_M10_Final_Deployment\output\mapping_checks.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers,{{"mapping",type text},{"status",type text},{"detail",type text}})
+in Typed

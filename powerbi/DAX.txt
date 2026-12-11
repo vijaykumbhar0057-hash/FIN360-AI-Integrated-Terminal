@@ -1,0 +1,7 @@
+Create each measure separately (Modeling > New measure).
+Mapped observations = COUNTROWS(KPIs)
+Modules represented = DISTINCTCOUNT(KPIs[module_id])
+Mapped module metrics = SUM(Coverage[mapped_metrics])
+Mapping passes = CALCULATE(COUNTROWS(Checks), Checks[status] = "PASS")
+Mapping warnings = COALESCE(CALCULATE(COUNTROWS(Checks), Checks[status] = "WARN"),0)
+Selected observation = IF(COUNTROWS(KPIs)=1, SELECTEDVALUE(KPIs[value]), BLANK())

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+output/
+*.sqlite*
+*.db
+*.xlsx
+*.xlsm
+*.pbix
+*.pdf
+.env*
+*.bak
+.venv/
